@@ -1,0 +1,9 @@
+{
+  "name": "com.meetcapture.controls",
+  "description": "MeetCapture Native Always-on-Top Floating Controls (Excluded from Screen Capture)",
+  "path": "MEETCAPTURE_EXE_PATH",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://MEETCAPTURE_EXTENSION_ID/"
+  ]
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Your Entire Screen — MeetCapture</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="screen-selector.css" />
+</head>
+<body>
+  <!-- Step 2: Larger Centered Screen Selection Window -->
+  <main id="ss-setup-view" class="ss-shell">
+    <header class="ss-brand-row">
+      <div class="ss-brand">
+        <img src="../assets/icons/icon32.png" alt="MeetCapture" />
+        <span>MeetCapture</span>
+      </div>
+      <span class="ss-step-pill">Entire Monitor Capture</span>
+    </header>
+
+    <section class="ss-hero">
+      <div class="ss-illustration" aria-hidden="true">
+        <svg viewBox="0 0 260 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="10" width="224" height="122" rx="14" fill="#1B1F27" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <rect x="28" y="20" width="204" height="96" rx="8" fill="#111318"/>
+          <!-- Mock desktop layout inside monitor -->
+          <rect x="38" y="30" width="112" height="58" rx="6" fill="#232833" stroke="rgba(119,104,255,0.45)" stroke-width="1.5"/>
+          <circle cx="48" cy="40" r="3" fill="#FF4D5A"/>
+          <circle cx="57" cy="40" r="3" fill="#F59E0B"/>
+          <circle cx="66" cy="40" r="3" fill="#20C997"/>
+          <rect x="46" y="50" width="76" height="8" rx="4" fill="rgba(119,104,255,0.35)"/>
+          <rect x="46" y="64" width="52" height="6" rx="3" fill="rgba(255,255,255,0.14)"/>
+          <rect x="158" y="30" width="64" height="42" rx="6" fill="#232833" stroke="rgba(32,201,151,0.4)" stroke-width="1.5"/>
+          <circle cx="190" cy="47" r="9" fill="rgba(32,201,151,0.22)" stroke="#20C997" stroke-width="1.5"/>
+          <rect x="172" y="61" width="36" height="5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+          <!-- Desktop taskbar -->
+          <rect x="38" y="96" width="184" height="12" rx="4" fill="#1B1F27"/>
+          <circle cx="48" cy="102" r="3" fill="#7768FF"/>
+          <rect x="57" y="100" width="22" height="4" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="85" y="100" width="22" height="4" rx="2" fill="rgba(255,255,255,0.18)"/>
+          <!-- Monitor stand -->
+          <path d="M112 132H148L154 146H106L112 132Z" fill="#232833"/>
+          <rect x="92" y="145" width="76" height="5" rx="2.5" fill="#2A303D"/>
+        </svg>
+      </div>
+
+      <h1 class="ss-title">Select Your Entire Screen</h1>
+      <p class="ss-subtitle">Choose your entire monitor to begin recording your screen.</p>
+    </section>
+
+    <section class="ss-audio-card">
+      <div class="ss-audio-row">
+        <div class="ss-audio-info">
+          <div class="ss-audio-label">
+            <span>Microphone Voice</span>
+            <span id="ss-mic-badge" class="ss-badge">Checking...</span>
+          </div>
+          <p id="ss-mic-status" class="ss-audio-sub">Checking microphone access...</p>
+        </div>
+        <div class="ss-audio-controls">
+          <button id="ss-btn-allow-mic" class="btn btn-secondary btn-sm hidden" type="button">Allow Mic</button>
+          <label class="switch" aria-label="Toggle Microphone Voice">
+            <input id="ss-toggle-mic" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ss-divider"></div>
+
+      <div class="ss-audio-row">
+        <div class="ss-audio-info">
+          <div class="ss-audio-label"><span>System Audio</span></div>
+          <p class="ss-audio-sub">Check "Also share system audio" in Chrome's monitor picker when supported</p>
+        </div>
+        <div class="ss-audio-controls">
+          <label class="switch" aria-label="Toggle System Audio">
+            <input id="ss-toggle-sys" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div id="ss-alert" class="ss-alert hidden" role="alert">
+      <span id="ss-alert-msg"></span>
+    </div>
+
+    <footer class="ss-actions">
+      <button id="ss-btn-cancel" class="btn btn-secondary ss-btn-cancel" type="button">Cancel</button>
+      <button id="ss-btn-select" class="btn btn-primary ss-btn-select" type="button">Select Entire Screen</button>
+    </footer>
+  </main>
+
+  <!-- Compact Floating Controls Fallback View (only shown if PiP isn't open) -->
+  <div id="ss-floating-view" class="float-shell hidden">
+    <div class="float-top">
+      <div class="float-status-group">
+        <span id="ss-rec-pill" class="rec-pill state-recording">
+          <span class="rec-dot"></span>
+          <span id="ss-rec-label">REC</span>
+        </span>
+        <span id="ss-source" class="source-chip">Entire Screen</span>
+      </div>
+      <div id="ss-timer" class="float-timer">00:00:00</div>
+    </div>
+
+    <div class="float-mid">
+      <div id="ss-sub" class="float-sub">Recording in background</div>
+      <button id="ss-pin-pip" class="pin-btn" type="button" title="Keep floating controls above all windows">
+        Pin Always On Top
+      </button>
+    </div>
+
+    <div id="ss-fc-controls" class="float-actions">
+      <button id="ss-fc-pause" class="btn btn-secondary btn-sm" type="button">Pause</button>
+      <button id="ss-fc-resume" class="btn btn-primary btn-sm hidden" type="button">Resume</button>
+      <button id="ss-fc-stop" class="btn btn-danger btn-sm" type="button">Stop Recording</button>
+    </div>
+
+    <div id="ss-fc-done" class="float-done hidden">
+      <span id="ss-fc-done-msg">Recording saved locally</span>
+      <button id="ss-fc-open-lib" class="btn btn-success btn-sm" type="button">View Library</button>
+    </div>
+  </div>
+
+  <script type="module" src="screen-selector.js"></script>
+</body>
+</html>

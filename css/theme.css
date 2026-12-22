@@ -1,0 +1,297 @@
+:root,
+:root[data-theme="dark"] {
+  --bg-primary: #111318;
+  --bg-secondary: #1B1F27;
+  --bg-elevated: #232833;
+  --bg-hover: #2A303D;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #7768FF;
+  --accent-hover: #897CFF;
+  --accent-soft: rgba(119, 104, 255, 0.15);
+  --success: #20C997;
+  --success-soft: rgba(32, 201, 151, 0.15);
+  --danger: #FF4D5A;
+  --danger-soft: rgba(255, 77, 90, 0.15);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.15);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A9B8;
+  --text-muted: #6E7787;
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+:root[data-theme="midnight"] {
+  --bg-primary: #090C12;
+  --bg-secondary: #121722;
+  --bg-elevated: #192030;
+  --bg-hover: #212A3E;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --accent: #7768FF;
+  --accent-hover: #897CFF;
+  --accent-soft: rgba(119, 104, 255, 0.18);
+  --success: #20C997;
+  --success-soft: rgba(32, 201, 151, 0.16);
+  --danger: #FF4D5A;
+  --danger-soft: rgba(255, 77, 90, 0.16);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --text-primary: #FFFFFF;
+  --text-secondary: #9FB0C7;
+  --text-muted: #667790;
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #F4F6FA;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated: #EEF1F7;
+  --bg-hover: #E3E8F2;
+  --border-subtle: rgba(17, 19, 24, 0.09);
+  --border-strong: rgba(17, 19, 24, 0.18);
+  --accent: #6857F5;
+  --accent-hover: #5645E8;
+  --accent-soft: rgba(104, 87, 245, 0.12);
+  --success: #12A87B;
+  --success-soft: rgba(18, 168, 123, 0.14);
+  --danger: #E63B48;
+  --danger-soft: rgba(230, 59, 72, 0.12);
+  --warning: #D98607;
+  --warning-soft: rgba(217, 134, 7, 0.14);
+  --text-primary: #111318;
+  --text-secondary: #4A5263;
+  --text-muted: #7C8596;
+  --shadow-lg: 0 12px 28px rgba(17, 19, 24, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  top: 2px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s ease;
+}
+
+.switch input:checked + .slider {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+.switch input:disabled + .slider {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Status Pills */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.status-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.status-ready {
+  color: var(--text-secondary);
+}
+
+.status-badge.status-waiting_permission {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.status-badge.status-recording {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: rgba(255, 77, 90, 0.35);
+}
+
+.status-badge.status-recording .dot {
+  animation: pulseDot 1.2s infinite ease-in-out;
+}
+
+.status-badge.status-paused {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.status-badge.status-processing {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(119, 104, 255, 0.35);
+}
+
+.status-badge.status-saved {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: rgba(32, 201, 151, 0.35);
+}
+
+.status-badge.status-error {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: rgba(255, 77, 90, 0.4);
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #0b1613;
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}

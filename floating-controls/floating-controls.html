@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetCapture Controls</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="floating-controls.css" />
+</head>
+<body>
+  <div class="float-shell">
+    <div class="float-top">
+      <div class="float-status-group">
+        <span id="fc-rec-pill" class="rec-pill state-recording">
+          <span class="rec-dot"></span>
+          <span id="fc-rec-label">REC</span>
+        </span>
+        <span id="fc-source" class="source-chip">Chrome Tab</span>
+      </div>
+      <div id="fc-timer" class="float-timer">00:00:00</div>
+    </div>
+
+    <div class="float-mid">
+      <div id="fc-sub" class="float-sub">Recording in background</div>
+      <button id="fc-pin-pip" class="pin-btn" type="button" title="Keep floating controls above all windows and apps">
+        Pin Always On Top
+      </button>
+    </div>
+
+    <div id="fc-controls" class="float-actions">
+      <button id="fc-pause" class="btn btn-secondary btn-sm" type="button">Pause</button>
+      <button id="fc-resume" class="btn btn-primary btn-sm hidden" type="button">Resume</button>
+      <button id="fc-stop" class="btn btn-danger btn-sm" type="button">Stop Recording</button>
+    </div>
+
+    <div id="fc-done" class="float-done hidden">
+      <span id="fc-done-msg">Recording saved locally</span>
+      <button id="fc-open-lib" class="btn btn-success btn-sm" type="button">View Library</button>
+    </div>
+  </div>
+
+  <script type="module" src="floating-controls.js"></script>
+</body>
+</html>

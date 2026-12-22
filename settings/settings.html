@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetCapture — Settings</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <a href="../dashboard/dashboard.html" class="nav-brand">
+        <img src="../assets/icons/icon48.png" alt="MeetCapture" />
+        <div>
+          <span class="nav-brand-title">MeetCapture</span>
+          <span class="nav-brand-sub">Settings &amp; Audio Setup</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../dashboard/dashboard.html" class="nav-link">Recorder</a>
+        <a href="../recordings/recordings.html" class="nav-link">Recordings</a>
+        <a href="settings.html" class="nav-link active">Settings</a>
+      </nav>
+
+      <span id="save-toast" class="save-toast">Preferences saved automatically</span>
+    </header>
+
+    <main class="page-container">
+      <div class="page-head">
+        <div>
+          <h1>Settings</h1>
+          <p>Configure video quality, audio capture, microphone permissions, and download preferences.</p>
+        </div>
+        <button id="btn-reset-settings" class="btn btn-secondary btn-sm" type="button">Reset Defaults</button>
+      </div>
+
+      <!-- Microphone Permission & Audio Card -->
+      <section id="mic-setup-card" class="card">
+        <div class="card-head-row">
+          <div>
+            <h2 class="card-title">Audio &amp; Microphone Configuration</h2>
+            <p class="card-sub">Microphone permission is requested only when you click Grant Access below.</p>
+          </div>
+          <span id="mic-perm-badge" class="status-badge status-ready">
+            <span class="dot"></span>
+            <span id="mic-perm-label">Checking...</span>
+          </span>
+        </div>
+
+        <div id="mic-permission-box" class="mic-perm-box">
+          <div class="mic-perm-info">
+            <strong id="mic-perm-heading">Microphone Access</strong>
+            <p id="mic-perm-desc" class="card-sub">Allow MeetCapture to access your microphone when you want voice recorded.</p>
+          </div>
+          <div class="mic-perm-actions">
+            <button id="btn-request-mic" class="btn btn-primary btn-sm" type="button">Grant Microphone Access</button>
+            <button id="btn-test-mic" class="btn btn-secondary btn-sm hidden" type="button">Test Mic Level</button>
+          </div>
+        </div>
+
+        <div id="mic-meter-wrap" class="mic-meter-wrap hidden">
+          <span class="card-sub">Live input level:</span>
+          <div class="mic-meter-track">
+            <div id="mic-meter-fill" class="mic-meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-row">
+            <div>
+              <strong>Enable Microphone by Default</strong>
+              <p class="card-sub">Include microphone track when starting a recording</p>
+            </div>
+            <label class="switch">
+              <input id="s-mic-enabled" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Microphone Device</strong>
+              <p class="card-sub">Choose your preferred input device</p>
+            </div>
+            <select id="s-mic-device" class="select-field" style="max-width: 260px;"></select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>System Audio (Entire Screen / Window)</strong>
+              <p class="card-sub">Request desktop audio when Chrome's native picker opens (subject to OS support)</p>
+            </div>
+            <label class="switch">
+              <input id="s-sys-audio" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Chrome Tab Audio</strong>
+              <p class="card-sub">Capture audio from the selected Chrome tab</p>
+            </div>
+            <label class="switch">
+              <input id="s-tab-audio" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Echo Cancellation &amp; Noise Suppression</strong>
+              <p class="card-sub">Apply browser DSP filters to microphone input</p>
+            </div>
+            <label class="switch">
+              <input id="s-dsp" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Settings -->
+      <section class="card">
+        <div>
+          <h2 class="card-title">Video Settings</h2>
+          <p class="card-sub">Actual resolution and frame rate depend on your monitor, window size, and hardware capabilities.</p>
+        </div>
+
+        <div class="three-col">
+          <div class="field-col">
+            <label for="s-quality">Max Video Resolution</label>
+            <select id="s-quality" class="select-field">
+              <option value="720p">720p HD (1280×720)</option>
+              <option value="1080p">1080p Full HD (1920×1080)</option>
+              <option value="1440p">1440p QHD (2560×1440)</option>
+              <option value="2160p">4K UHD (3840×2160)</option>
+              <option value="native">Source Native (Auto)</option>
+            </select>
+          </div>
+
+          <div class="field-col">
+            <label for="s-fps">Target Frame Rate</label>
+            <select id="s-fps" class="select-field">
+              <option value="24">24 FPS (Cinema)</option>
+              <option value="30">30 FPS (Standard)</option>
+              <option value="60">60 FPS (Smooth, where supported)</option>
+            </select>
+          </div>
+
+          <div class="field-col">
+            <label for="s-format">WebM Codec Preference</label>
+            <select id="s-format" class="select-field">
+              <option value="auto">Auto (Best Supported WebM)</option>
+              <option value="vp9">VP9 + Opus (High Efficiency)</option>
+              <option value="vp8">VP8 + Opus (Wide Compatibility)</option>
+              <option value="webm">Default WebM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="codec-support">
+          <span class="card-sub">Browser MediaRecorder support detected on this machine:</span>
+          <div id="codec-pills" class="codec-pills"></div>
+        </div>
+      </section>
+
+      <!-- General & Meet Integration -->
+      <section class="card">
+        <div>
+          <h2 class="card-title">General, Google Meet &amp; Downloads</h2>
+          <p class="card-sub">All settings are saved locally using chrome.storage.local.</p>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-row">
+            <div>
+              <strong>Default Recording Source</strong>
+              <p class="card-sub">Pre-selected option when opening MeetCapture</p>
+            </div>
+            <select id="s-default-source" class="select-field" style="max-width: 220px;">
+              <option value="tab">Chrome Tab</option>
+              <option value="screen">Entire Screen</option>
+              <option value="window">Application Window</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Filename Format</strong>
+              <p class="card-sub">Tokens: <code>{source}</code>, <code>{date}</code>, <code>{time}</code> — Preview: <span id="filename-preview" class="preview-code"></span></p>
+            </div>
+            <input id="s-filename-pattern" class="input-field" style="max-width: 280px;" type="text" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Auto-Download on Stop</strong>
+              <p class="card-sub">Automatically save the WebM file to your computer when recording stops</p>
+            </div>
+            <label class="switch">
+              <input id="s-auto-download" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Ask Where to Save Each File</strong>
+              <p class="card-sub">Show Chrome's "Save As" folder dialog when downloading</p>
+            </div>
+            <label class="switch">
+              <input id="s-save-as" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Google Meet Auto-Detection</strong>
+              <p class="card-sub">Notify inside MeetCapture when a Google Meet tab opens (never auto-records)</p>
+            </div>
+            <label class="switch">
+              <input id="s-detect-meet" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Google Meet Camera Bubble</strong>
+              <p class="card-sub">Show a draggable circular self-view on Meet pages so it appears in Tab &amp; Screen recordings</p>
+            </div>
+            <label class="switch">
+              <input id="s-camera-bubble" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Desktop Notifications</strong>
+              <p class="card-sub">Show Chrome notifications for Meet detection, saved files, and errors</p>
+            </div>
+            <label class="switch">
+              <input id="s-notifications" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Theme</strong>
+              <p class="card-sub">Choose your preferred color theme</p>
+            </div>
+            <select id="s-theme" class="select-field" style="max-width: 180px;">
+              <option value="dark">Dark (Default)</option>
+              <option value="midnight">Midnight Slate</option>
+              <option value="light">Light Mode</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.reg
+*credentials*.json
+*secrets*.json
+
+# Chrome Native Companion generated binaries & machine-specific registration
+companion/*.exe
+companion/*.pdb
+companion/*.dll
+companion/*.cmd
+companion/*.bat
+companion/com.meetcapture.controls.json
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.coverage
+htmlcov/
+
+# Node packages & build artifacts
+node_modules/
+dist/
+build/
+out/
+
+# Local databases, recordings & user media exports
+*.db
+*.sqlite
+*.sqlite3
+*.webm
+*.mp4
+*.mkv
+*.wav
+*.mp3
+screenshots/
+
+# Chrome profiles, logs & temporary files
+User Data/
+chrome-profile/
+mc_*/
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+test-results/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+desktop.ini

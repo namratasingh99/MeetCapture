@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetCapture</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../assets/icons/icon32.png" alt="MeetCapture Logo" class="brand-logo" />
+        <div>
+          <h1 class="brand-name">MeetCapture</h1>
+          <span class="brand-sub">Local Screen &amp; Meet Recorder</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="status-badge" class="status-badge status-ready">
+          <span class="dot"></span>
+          <span id="status-label">Ready</span>
+        </span>
+        <button id="btn-open-dashboard" class="icon-btn" title="Open Full Dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Google Meet Detection Banner -->
+    <section id="meet-banner" class="meet-banner hidden" aria-live="polite">
+      <div class="meet-banner-top">
+        <div class="meet-pill">Google Meet Detected</div>
+        <button id="btn-dismiss-meet" class="icon-btn-xs" title="Dismiss">&times;</button>
+      </div>
+      <p class="meet-msg">Google Meet detected. Would you like to start recording?</p>
+      <p id="meet-tab-name" class="meet-tab-name"></p>
+      <p class="meet-consent">Reminder: Inform participants and obtain consent before recording.</p>
+      <div class="meet-actions">
+        <button id="btn-record-meet-tab" class="btn btn-primary btn-sm">Record Meet Tab</button>
+        <button id="btn-record-meet-screen" class="btn btn-secondary btn-sm">Record Entire Screen</button>
+      </div>
+    </section>
+
+    <!-- Error / Notice Banner -->
+    <div id="alert-box" class="alert-box hidden" role="alert">
+      <div class="alert-content">
+        <strong id="alert-title">Notice</strong>
+        <p id="alert-message"></p>
+      </div>
+      <button id="btn-clear-alert" class="icon-btn-xs" title="Dismiss">&times;</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="popup-nav" role="tablist">
+      <button class="nav-tab active" data-view="recorder" role="tab" aria-selected="true">Recorder</button>
+      <button class="nav-tab" data-view="recordings" role="tab" aria-selected="false">
+        Recordings <span id="rec-count-pill" class="count-pill">0</span>
+      </button>
+      <button class="nav-tab" data-view="settings" role="tab" aria-selected="false">Settings</button>
+      <button class="nav-tab" data-view="about" role="tab" aria-selected="false">About</button>
+    </nav>
+
+    <!-- VIEW 1: RECORDER -->
+    <main id="view-recorder" class="view active">
+      <!-- Recording Source Selection -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Recording Source</span>
+          <span class="panel-hint">Select what to capture</span>
+        </div>
+
+        <div class="source-grid" role="radiogroup" aria-label="Recording Source">
+          <button type="button" class="source-card active" data-source="tab">
+            <div class="source-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M9 4v5"/>
+              </svg>
+            </div>
+            <span class="source-name">Chrome Tab</span>
+            <span class="source-desc">Single tab + audio</span>
+          </button>
+
+          <button type="button" class="source-card" data-source="screen">
+            <div class="source-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <span class="source-name">Entire Screen</span>
+            <span class="source-desc">Monitor + all apps</span>
+          </button>
+
+          <button type="button" class="source-card" data-source="window">
+            <div class="source-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="5" width="14" height="12" rx="2"/>
+                <path d="M7 19h12a2 2 0 0 0 2-2V9"/>
+              </svg>
+            </div>
+            <span class="source-name">App Window</span>
+            <span class="source-desc">Single app window</span>
+          </button>
+        </div>
+
+        <!-- Tab selector (for Option A: Chrome Tab) -->
+        <div id="tab-selector-wrap" class="tab-selector-wrap">
+          <div class="inline-label-row">
+            <label for="tab-select">Target Chrome Tab</label>
+            <button id="btn-refresh-tabs" class="link-btn" type="button">Refresh tabs</button>
+          </div>
+          <select id="tab-select" class="select-input"></select>
+          <p id="tab-capture-note" class="field-note">
+            Captures the selected tab and continues recording even if you switch tabs.
+          </p>
+        </div>
+
+        <div id="picker-note-wrap" class="picker-note-wrap hidden">
+          <p id="picker-note" class="field-note">
+            Chrome's native sharing picker will open so you can choose which monitor or window to record.
+          </p>
+        </div>
+      </section>
+
+      <!-- Audio Settings -->
+      <section class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Audio Channels</span>
+          <span id="audio-live-pills" class="audio-pills"></span>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Microphone</span>
+            <span id="mic-status-text" class="control-sub">Checking permission...</span>
+          </div>
+          <div class="control-right">
+            <button id="btn-mic-grant" class="btn btn-secondary btn-sm hidden" type="button">Allow Mic</button>
+            <label class="switch" aria-label="Toggle Microphone">
+              <input id="toggle-mic" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div id="mic-device-row" class="mic-device-row hidden">
+          <select id="mic-select" class="select-input select-sm"></select>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span id="source-audio-label" class="control-label">Tab Audio</span>
+            <span id="source-audio-sub" class="control-sub">Record audio playing inside the tab</span>
+          </div>
+          <label class="switch" aria-label="Toggle Source Audio">
+            <input id="toggle-source-audio" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Meet Camera Bubble</span>
+            <span id="camera-bubble-sub" class="control-sub">Circular self-view on Google Meet pages</span>
+          </div>
+          <label class="switch" aria-label="Toggle Meet Camera Bubble">
+            <input id="toggle-camera-bubble" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Quick Recording Settings -->
+      <section class="panel compact-panel">
+        <div class="quick-grid">
+          <div class="field-col">
+            <label for="quick-quality">Quality</label>
+            <select id="quick-quality" class="select-input select-sm">
+              <option value="720p">720p HD</option>
+              <option value="1080p">1080p FHD</option>
+              <option value="1440p">1440p QHD</option>
+              <option value="2160p">4K UHD</option>
+              <option value="native">Auto</option>
+            </select>
+          </div>
+          <div class="field-col">
+            <label for="quick-fps">Frame Rate</label>
+            <select id="quick-fps" class="select-input select-sm">
+              <option value="24">24 FPS</option>
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </div>
+          <div class="field-col">
+            <label for="quick-format">Format</label>
+            <select id="quick-format" class="select-input select-sm">
+              <option value="auto">WebM Auto</option>
+              <option value="vp9">VP9 + Opus</option>
+              <option value="vp8">VP8 + Opus</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timer & Main Controls -->
+      <section class="timer-panel">
+        <div class="timer-readout">
+          <div id="timer-display" class="timer-digits">00:00:00</div>
+          <div id="timer-sub" class="timer-sub">Stored locally • WebM</div>
+        </div>
+
+        <div class="controls-bar">
+          <button id="btn-start" class="btn btn-primary btn-record" type="button">
+            <span class="rec-dot"></span>
+            Start Recording
+          </button>
+
+          <div id="active-controls" class="active-controls hidden">
+            <button id="btn-pause" class="btn btn-secondary" type="button">Pause</button>
+            <button id="btn-resume" class="btn btn-primary hidden" type="button">Resume</button>
+            <button id="btn-stop" class="btn btn-danger" type="button">Stop &amp; Save</button>
+          </div>
+        </div>
+
+        <p class="consent-footer">
+          Only record meetings with participant consent. Recordings stay 100% on your device.
+        </p>
+      </section>
+    </main>
+
+    <!-- VIEW 2: RECORDINGS -->
+    <section id="view-recordings" class="view">
+      <div class="view-toolbar">
+        <span class="panel-title">Recent Recordings</span>
+        <button id="btn-open-recordings-page" class="btn btn-secondary btn-sm" type="button">
+          Open Full Library
+        </button>
+      </div>
+      <div id="popup-recordings-list" class="recordings-list"></div>
+    </section>
+
+    <!-- VIEW 3: SETTINGS -->
+    <section id="view-settings" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Quick Preferences</span>
+          <button id="btn-open-settings-page" class="link-btn" type="button">All Settings &rarr;</button>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Google Meet Detection</span>
+            <span class="control-sub">Show recording prompt when Meet opens</span>
+          </div>
+          <label class="switch">
+            <input id="setting-detect-meet" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Auto-Download on Stop</span>
+            <span class="control-sub">Automatically export WebM file when finished</span>
+          </div>
+          <label class="switch">
+            <input id="setting-auto-download" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Ask Save Location</span>
+            <span class="control-sub">Prompt where to save each downloaded file</span>
+          </div>
+          <label class="switch">
+            <input id="setting-save-as" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Notifications</span>
+            <span class="control-sub">Desktop alerts for Meet detection &amp; saved files</span>
+          </div>
+          <label class="switch">
+            <input id="setting-notifications" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div class="control-info">
+            <span class="control-label">Theme</span>
+            <span class="control-sub">Interface appearance</span>
+          </div>
+          <select id="setting-theme" class="select-input select-sm" style="width: 120px;">
+            <option value="dark">Dark</option>
+            <option value="midnight">Midnight</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-full-settings" class="btn btn-primary" style="width: 100%;" type="button">
+        Open Full Settings &amp; Mic Tester
+      </button>
+    </section>
+
+    <!-- VIEW 4: ABOUT -->
+    <section id="view-about" class="view">
+      <div class="panel about-panel">
+        <div class="about-hero">
+          <img src="../assets/icons/icon48.png" alt="MeetCapture" />
+          <div>
+            <h2>MeetCapture v1.0.0</h2>
+            <p>Free, open, local-first screen &amp; Google Meet recorder</p>
+          </div>
+        </div>
+
+        <ul class="about-list">
+          <li><strong>100% Local &amp; Private:</strong> Recordings are chunked into IndexedDB on your device and exported directly via Chrome Downloads. Zero servers, zero uploads, zero tracking.</li>
+          <li><strong>Background Resilient:</strong> Powered by Chrome Manifest V3 Offscreen Documents so recordings continue safely when you close this popup or switch tabs.</li>
+          <li><strong>Audio Architecture:</strong> Web Audio API mixes microphone, tab audio, and system audio while preventing self-echo. System audio support depends on OS and Chrome picker consent.</li>
+          <li><strong>Ethical Use:</strong> Never record private meetings without informing participants and obtaining consent.</li>
+        </ul>
+
+        <div class="about-links">
+          <button id="btn-about-dashboard" class="btn btn-secondary btn-sm" type="button">Studio Dashboard</button>
+          <button id="btn-about-library" class="btn btn-secondary btn-sm" type="button">Recordings Library</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

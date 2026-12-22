@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetCapture Studio Dashboard</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <a href="dashboard.html" class="nav-brand">
+        <img src="../assets/icons/icon48.png" alt="MeetCapture" />
+        <div>
+          <span class="nav-brand-title">MeetCapture</span>
+          <span class="nav-brand-sub">Studio Recorder</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link active">Recorder</a>
+        <a href="../recordings/recordings.html" class="nav-link">Recordings</a>
+        <a href="../settings/settings.html" class="nav-link">Settings</a>
+      </nav>
+
+      <span id="dash-status-badge" class="status-badge status-ready">
+        <span class="dot"></span>
+        <span id="dash-status-label">Ready</span>
+      </span>
+    </header>
+
+    <main class="page-container">
+      <div class="page-head">
+        <div>
+          <h1>Recording Studio</h1>
+          <p>Capture Google Meet calls, Chrome tabs, application windows, or your entire screen — 100% locally.</p>
+        </div>
+        <div class="privacy-pill">Local IndexedDB Storage • No Cloud Uploads</div>
+      </div>
+
+      <!-- Google Meet Banner -->
+      <section id="dash-meet-banner" class="meet-card hidden">
+        <div>
+          <span class="meet-tag">Google Meet Detected</span>
+          <h2>Google Meet detected. Would you like to start recording?</h2>
+          <p id="dash-meet-info" class="card-sub"></p>
+          <p class="consent-warn">Important: Inform meeting participants and obtain consent before recording.</p>
+        </div>
+        <div class="meet-card-actions">
+          <button id="dash-record-meet-tab" class="btn btn-primary" type="button">Record Meet Tab</button>
+          <button id="dash-record-meet-screen" class="btn btn-secondary" type="button">Record Entire Screen</button>
+          <button id="dash-dismiss-meet" class="btn btn-ghost" type="button">Dismiss</button>
+        </div>
+      </section>
+
+      <!-- Error / Notice -->
+      <div id="dash-alert" class="dash-alert hidden" role="alert">
+        <div>
+          <strong id="dash-alert-title">Error</strong>
+          <p id="dash-alert-msg"></p>
+        </div>
+        <button id="dash-alert-close" class="btn btn-ghost btn-sm" type="button">Dismiss</button>
+      </div>
+
+      <!-- Saved Success -->
+      <div id="dash-saved" class="dash-saved hidden">
+        <div>
+          <strong id="dash-saved-title">Recording Saved</strong>
+          <p id="dash-saved-meta"></p>
+        </div>
+        <div class="dash-saved-actions">
+          <button id="dash-download-saved" class="btn btn-success btn-sm" type="button">Download WebM</button>
+          <a href="../recordings/recordings.html" class="btn btn-secondary btn-sm">Open Recordings</a>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Column: Source & Audio -->
+        <div class="studio-col">
+          <section class="card">
+            <div>
+              <h2 class="card-title">1. Recording Source</h2>
+              <p class="card-sub">Choose what to capture before starting. Background recording continues if you switch tabs or close the popup.</p>
+            </div>
+
+            <div class="dash-source-grid">
+              <button type="button" class="dash-source-card active" data-source="tab">
+                <strong>Chrome Tab</strong>
+                <span>Capture a specific tab (such as Google Meet) and its tab audio.</span>
+              </button>
+              <button type="button" class="dash-source-card" data-source="screen">
+                <strong>Entire Screen</strong>
+                <span>Uses Chrome's native screen picker for monitor + switching tabs/apps.</span>
+              </button>
+              <button type="button" class="dash-source-card" data-source="window">
+                <strong>Application Window</strong>
+                <span>Uses Chrome's native picker to capture a single app window.</span>
+              </button>
+            </div>
+
+            <div id="dash-tab-wrap" class="field-group">
+              <div class="field-label-row">
+                <label for="dash-tab-select">Target Chrome Tab</label>
+                <button id="dash-refresh-tabs" class="btn btn-ghost btn-sm" type="button">Refresh Tabs</button>
+              </div>
+              <select id="dash-tab-select" class="select-field"></select>
+              <p id="dash-tab-note" class="card-sub"></p>
+            </div>
+
+            <div id="dash-picker-info" class="picker-info hidden">
+              <p id="dash-picker-text" class="card-sub"></p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div>
+              <h2 class="card-title">2. Audio &amp; Quality</h2>
+              <p class="card-sub">Web Audio API mixes microphone and system/tab audio without self-echo.</p>
+            </div>
+
+            <div class="audio-grid">
+              <div class="audio-row">
+                <div>
+                  <strong>Microphone</strong>
+                  <p id="dash-mic-status" class="card-sub">Checking microphone...</p>
+                </div>
+                <div class="audio-row-right">
+                  <button id="dash-btn-grant-mic" class="btn btn-secondary btn-sm hidden" type="button">Allow Microphone</button>
+                  <label class="switch">
+                    <input id="dash-toggle-mic" type="checkbox" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="dash-mic-select-wrap" class="field-group hidden">
+                <label for="dash-mic-select">Microphone Device</label>
+                <select id="dash-mic-select" class="select-field"></select>
+              </div>
+
+              <div class="audio-row">
+                <div>
+                  <strong id="dash-sys-audio-label">Tab Audio</strong>
+                  <p id="dash-sys-audio-sub" class="card-sub">Capture audio from the selected source where supported</p>
+                </div>
+                <label class="switch">
+                  <input id="dash-toggle-sys" type="checkbox" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="audio-row">
+                <div>
+                  <strong>Google Meet Camera Bubble</strong>
+                  <p id="dash-bubble-sub" class="card-sub">Show circular live self-view on Google Meet (captured in Tab &amp; Screen recordings)</p>
+                </div>
+                <label class="switch">
+                  <input id="dash-toggle-bubble" type="checkbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="quality-row">
+              <div class="field-group">
+                <label for="dash-quality">Resolution</label>
+                <select id="dash-quality" class="select-field">
+                  <option value="720p">720p HD</option>
+                  <option value="1080p">1080p Full HD</option>
+                  <option value="1440p">1440p QHD</option>
+                  <option value="2160p">4K UHD</option>
+                  <option value="native">Source Native</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="dash-fps">Frame Rate</label>
+                <select id="dash-fps" class="select-field">
+                  <option value="24">24 FPS</option>
+                  <option value="30">30 FPS</option>
+                  <option value="60">60 FPS</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="dash-format">Format</label>
+                <select id="dash-format" class="select-field">
+                  <option value="auto">WebM Auto</option>
+                  <option value="vp9">VP9 + Opus</option>
+                  <option value="vp8">VP8 + Opus</option>
+                </select>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Live Control & Recent -->
+        <div class="studio-col">
+          <section class="card timer-card">
+            <h2 class="card-title">3. Recording Controls</h2>
+            <div id="dash-timer" class="dash-timer">00:00:00</div>
+            <p id="dash-timer-meta" class="card-sub">Ready to record locally as WebM</p>
+
+            <div class="dash-controls">
+              <button id="dash-btn-start" class="btn btn-primary btn-lg" type="button">Start Recording</button>
+              <div id="dash-active-controls" class="dash-active-controls hidden">
+                <button id="dash-btn-pause" class="btn btn-secondary btn-lg" type="button">Pause</button>
+                <button id="dash-btn-resume" class="btn btn-primary btn-lg hidden" type="button">Resume</button>
+                <button id="dash-btn-stop" class="btn btn-danger btn-lg" type="button">Stop &amp; Save</button>
+              </div>
+              <button id="dash-btn-restore-pip" class="btn btn-secondary btn-sm hidden" style="margin-top:8px;width:100%;" type="button">
+                Show Always-on-Top Floating Controls
+              </button>
+            </div>
+            <p class="card-sub" style="text-align:center;">
+              You can minimize Chrome, switch tabs, or close this page while recording — MeetCapture records in a background Offscreen Document.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="field-label-row">
+              <h2 class="card-title">Recent Recordings</h2>
+              <a href="../recordings/recordings.html" class="btn btn-ghost btn-sm">View All &rarr;</a>
+            </div>
+            <div id="dash-recent-list" class="recent-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

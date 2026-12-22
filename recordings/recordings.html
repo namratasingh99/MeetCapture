@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeetCapture — Recordings Library</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="recordings.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <header class="top-nav">
+      <a href="../dashboard/dashboard.html" class="nav-brand">
+        <img src="../assets/icons/icon48.png" alt="MeetCapture" />
+        <div>
+          <span class="nav-brand-title">MeetCapture</span>
+          <span class="nav-brand-sub">Recordings Library</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../dashboard/dashboard.html" class="nav-link">Recorder</a>
+        <a href="recordings.html" class="nav-link active">Recordings</a>
+        <a href="../settings/settings.html" class="nav-link">Settings</a>
+      </nav>
+
+      <div id="storage-pill" class="storage-pill">Checking storage...</div>
+    </header>
+
+    <main class="page-container">
+      <div class="page-head">
+        <div>
+          <h1>Recording History</h1>
+          <p>All recordings are stored locally in IndexedDB on your computer. Preview or export as WebM anytime.</p>
+        </div>
+        <div class="filter-bar">
+          <input id="search-input" class="input-field" type="search" placeholder="Search recordings..." style="width: 220px;" />
+          <select id="type-filter" class="select-field" style="width: 160px;">
+            <option value="all">All Sources</option>
+            <option value="meet">Google Meet</option>
+            <option value="tab">Chrome Tab</option>
+            <option value="screen">Entire Screen</option>
+            <option value="window">App Window</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="rec-error" class="rec-error hidden" role="alert"></div>
+
+      <!-- Video Preview Modal/Card -->
+      <section id="preview-card" class="card preview-card hidden">
+        <div class="preview-header">
+          <div>
+            <h2 id="preview-title" class="card-title">Preview</h2>
+            <p id="preview-meta" class="card-sub"></p>
+          </div>
+          <div class="preview-actions">
+            <button id="preview-download" class="btn btn-primary btn-sm" type="button">Download WebM</button>
+            <button id="preview-close" class="btn btn-secondary btn-sm" type="button">Close Preview</button>
+          </div>
+        </div>
+        <video id="preview-video" class="preview-video" controls playsinline></video>
+      </section>
+
+      <!-- Recordings Grid -->
+      <section id="recordings-grid" class="recordings-grid"></section>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="empty-card hidden">
+        <div class="empty-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="5" width="15" height="14" rx="2"/>
+            <path d="M17 10l5-3v10l-5-3z"/>
+          </svg>
+        </div>
+        <h2>No recordings saved yet</h2>
+        <p>Start recording a Google Meet call, Chrome tab, window, or entire screen from the Studio or extension popup.</p>
+        <a href="../dashboard/dashboard.html" class="btn btn-primary">Open Recording Studio</a>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="recordings.js"></script>
+</body>
+</html>
